@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Exchange Agent — What to Expect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --black: #0D0D0D;
+    --white: #FFFFFF;
+    --off-white: #F7F6F4;
+    --orange: #FF4405;
+    --gray-50: #F9F9F9;
+    --gray-100: #F0EFED;
+    --gray-200: #E4E3DF;
+    --gray-300: #C8C7C2;
+    --gray-400: #9B9A96;
+    --gray-600: #5A5955;
+    --gray-800: #2A2A28;
+    --page-bg: #F7F6F4;
+    --text-primary: #2A2A28;
+    --text-secondary: #5A5955;
+    --divider: #E4E3DF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--page-bg); color: var(--text-primary); font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+  /* ─── NAV ─── */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(247,246,244,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--divider); padding: 0 48px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo-mark { width: 28px; height: 28px; background: var(--black); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+  .nav-logo-mark svg { width: 16px; height: 16px; }
+  .nav-brand { font-size: 13px; font-weight: 600; color: var(--text-primary); letter-spacing: -0.01em; }
+  .nav-label { font-size: 11px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.08em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 12px; font-weight: 500; color: var(--text-secondary); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text-primary); }
+
+  /* ─── HERO ─── */
+  .hero { min-height: 100vh; background: var(--black); display: flex; flex-direction: column; justify-content: flex-end; padding: 48px; position: relative; overflow: hidden; }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 80px 80px; }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 32px; }
+  .hero-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+  .hero-eyebrow-text { font-size: 11px; font-weight: 700; color: var(--orange); letter-spacing: 0.12em; text-transform: uppercase; }
+  .hero-headline { font-family: 'Instrument Serif', serif; font-size: clamp(48px,7vw,80px); font-weight: 400; color: var(--white); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 24px; }
+  .hero-headline em { font-style: italic; color: rgba(255,255,255,0.5); }
+  .hero-sub { font-size: 17px; color: rgba(255,255,255,0.55); max-width: 560px; line-height: 1.65; margin-bottom: 56px; }
+  .hero-stats { display: flex; gap: 48px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .hero-stat-number { font-family: 'Instrument Serif', serif; font-size: 36px; color: var(--white); line-height: 1; margin-bottom: 6px; }
+  .hero-stat-number span { color: var(--orange); }
+  .hero-stat-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.35); letter-spacing: 0.08em; text-transform: uppercase; }
+  .scroll-cue { position: absolute; bottom: 48px; right: 48px; display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0.4; }
+  .scroll-cue-line { width: 1px; height: 48px; background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.6)); animation: scrollPulse 2s ease-in-out infinite; }
+  .scroll-cue-text { font-size: 9px; font-weight: 700; color: var(--white); letter-spacing: 0.12em; text-transform: uppercase; writing-mode: vertical-rl; }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3} 50%{opacity:0.8} }
+
+  /* ─── SHARED SECTION ─── */
+  section { padding: 120px 48px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .section-label-line { width: 24px; height: 1px; background: var(--orange); }
+  .section-label-text { font-size: 10px; font-weight: 700; color: var(--orange); letter-spacing: 0.12em; text-transform: uppercase; }
+  .section-title { font-family: 'Instrument Serif', serif; font-size: clamp(32px,4vw,48px); font-weight: 400; color: var(--text-primary); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 20px; }
+  .section-title em { font-style: italic; color: var(--gray-400); }
+  .section-body { font-size: 16px; color: var(--text-secondary); max-width: 600px; line-height: 1.7; }
+
+  /* ─── HOW IT WORKS ─── */
+  #how-it-works { background: var(--black); color: var(--white); }
+  #how-it-works .section-title { color: var(--white); }
+  #how-it-works .section-title em { color: rgba(255,255,255,0.35); }
+  #how-it-works .section-body { color: rgba(255,255,255,0.5); }
+
+  .agents-flow { margin-top: 64px; display: grid; grid-template-columns: 1fr 2fr; gap: 2px; }
+  .agent-card { padding: 40px 36px; background: #111110; border: 1px solid rgba(255,255,255,0.06); position: relative; transition: background 0.3s; }
+  .agent-card:hover { background: #161614; }
+  .agent-card.agent-2 { border-left: none; }
+  .agent-number { font-family: 'Instrument Serif', serif; font-size: 56px; font-weight: 400; color: rgba(255,255,255,0.06); line-height: 1; position: absolute; top: 24px; right: 28px; }
+  .agent-icon { width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+  .agent-name { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.35); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+  .agent-title { font-family: 'Instrument Serif', serif; font-size: 22px; color: var(--white); line-height: 1.3; margin-bottom: 16px; }
+  .agent-desc { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.65; margin-bottom: 24px; }
+  .agent-desc strong { color: rgba(255,255,255,0.75); font-weight: 600; }
+
+  .decision-tree { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 20px; margin-top: 8px; }
+  .dt-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .dt-row:last-child { margin-bottom: 0; }
+  .dt-box { padding: 6px 12px; border-radius: 5px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .dt-box.input { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.1); }
+  .dt-box.decision { background: rgba(255,68,5,0.12); color: rgba(255,68,5,0.9); border: 1px solid rgba(255,68,5,0.2); }
+  .dt-box.yes { background: rgba(22,163,74,0.12); color: rgba(22,163,74,0.9); border: 1px solid rgba(22,163,74,0.2); }
+  .dt-box.pass { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.1); font-style: italic; }
+  .dt-arrow { font-size: 11px; color: rgba(255,255,255,0.2); }
+  .dt-label { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .dt-label.yes { color: rgba(22,163,74,0.7); }
+  .dt-label.no { color: rgba(255,68,5,0.6); }
+
+  .signal-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .signal-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.55); transition: background 0.2s, border-color 0.2s; cursor: default; }
+  .signal-chip:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); color: rgba(255,255,255,0.8); }
+  .signal-chip.highlight { background: rgba(255,68,5,0.1); border-color: rgba(255,68,5,0.25); color: rgba(255,68,5,0.9); }
+  .signal-chip-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.6; flex-shrink: 0; }
+  .signal-section-label { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.2); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; margin-top: 20px; }
+  .signal-section-label:first-of-type { margin-top: 4px; }
+
+  .guidance-note { margin-top: 20px; padding: 14px 16px; background: rgba(255,68,5,0.08); border: 1px solid rgba(255,68,5,0.18); border-radius: 8px; font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.55; }
+  .guidance-note strong { color: rgba(255,68,5,0.9); font-weight: 600; }
+
+  /* ─── OPTIMIZE ─── */
+  #optimize { background: var(--off-white); }
+  .optimize-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-bottom: 80px; }
+  .optimize-steps { display: flex; flex-direction: column; gap: 0; }
+  .optimize-step { display: grid; grid-template-columns: 72px 1fr; gap: 0; border-top: 1px solid var(--divider); padding: 40px 0; opacity: 0.5; transition: opacity 0.4s; }
+  .optimize-step:last-child { border-bottom: 1px solid var(--divider); }
+  .optimize-step.active, .optimize-step:hover { opacity: 1; }
+  .step-num { font-family: 'Instrument Serif', serif; font-size: 13px; color: var(--orange); padding-top: 4px; }
+  .step-title { font-family: 'Instrument Serif', serif; font-size: 24px; color: var(--text-primary); margin-bottom: 12px; line-height: 1.2; }
+  .step-body { font-size: 14px; color: var(--text-secondary); line-height: 1.7; max-width: 520px; }
+  .step-tag { display: inline-flex; margin-top: 12px; padding: 4px 10px; background: rgba(255,68,5,0.08); border: 1px solid rgba(255,68,5,0.15); border-radius: 4px; font-size: 10px; font-weight: 700; color: var(--orange); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .inputs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+  .input-card { background: var(--white); border: 1px solid var(--divider); border-radius: 10px; padding: 20px; transition: border-color 0.2s, box-shadow 0.2s; }
+  .input-card:hover { border-color: var(--gray-300); box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+  .input-icon { width: 32px; height: 32px; border-radius: 7px; background: var(--gray-100); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; font-size: 15px; }
+  .input-name { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+  .input-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ─── TIMELINE ─── */
+  #timeline { background: var(--white); }
+  .timeline-header { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-bottom: 80px; }
+  .timeline-track { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .timeline-month { background: var(--off-white); border: 1px solid var(--divider); padding: 48px 40px; position: relative; overflow: hidden; }
+  .timeline-month.month-2 { background: var(--black); }
+  .timeline-month-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 24px; color: var(--text-secondary); }
+  .timeline-month.month-2 .timeline-month-label { color: rgba(255,255,255,0.3); }
+  .timeline-month-title { font-family: 'Instrument Serif', serif; font-size: 28px; color: var(--text-primary); line-height: 1.2; margin-bottom: 24px; }
+  .timeline-month.month-2 .timeline-month-title { color: var(--white); }
+  .timeline-items { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .timeline-item { display: flex; gap: 12px; align-items: flex-start; }
+  .timeline-item-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gray-300); margin-top: 7px; flex-shrink: 0; }
+  .timeline-month.month-2 .timeline-item-dot { background: rgba(255,255,255,0.2); }
+  .timeline-item-text { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+  .timeline-month.month-2 .timeline-item-text { color: rgba(255,255,255,0.5); }
+  .timeline-bg-num { font-family: 'Instrument Serif', serif; font-size: 160px; font-weight: 400; position: absolute; bottom: -20px; right: 20px; line-height: 1; color: rgba(0,0,0,0.04); pointer-events: none; user-select: none; }
+  .timeline-month.month-2 .timeline-bg-num { color: rgba(255,255,255,0.04); }
+
+  /* ─── AI INSIGHTS / ML ─── */
+  #ml-loop { background: var(--off-white); }
+  .insights-layout { display: grid; grid-template-columns: 3fr 2fr; gap: 48px; margin-top: 64px; align-items: start; }
+
+  .insights-card { background: var(--white); border: 1px solid var(--divider); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
+  .insights-header { padding: 18px 22px; border-bottom: 1px solid var(--divider); display: flex; justify-content: space-between; align-items: center; }
+  .insights-header-title { font-size: 16px; font-weight: 700; color: var(--black); }
+  .insights-close { width: 24px; height: 24px; border-radius: 50%; background: var(--gray-100); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--gray-600); font-size: 13px; font-weight: 600; flex-shrink: 0; }
+  .insights-product-row { padding: 16px 22px; border-bottom: 1px solid var(--divider); display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .insights-product-info { display: flex; gap: 12px; align-items: flex-start; }
+  .insights-product-thumb { width: 44px; height: 44px; background: var(--gray-100); border: 1px solid var(--divider); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .insights-product-name { font-size: 14px; font-weight: 600; color: var(--black); line-height: 1.3; }
+  .insights-product-price { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+  .insights-date-range { font-size: 12px; color: var(--text-secondary); white-space: nowrap; padding-top: 2px; }
+  .insights-body { padding: 18px 22px; border-bottom: 1px solid var(--divider); }
+  .insights-confidence { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: rgba(22,163,74,0.1); border-radius: 20px; margin-bottom: 12px; }
+  .insights-confidence-dot { width: 6px; height: 6px; border-radius: 50%; background: #16A34A; }
+  .insights-confidence-text { font-size: 12px; font-weight: 600; color: #16A34A; }
+  .insights-finding-title { font-size: 14px; font-weight: 700; color: var(--black); margin-bottom: 10px; line-height: 1.4; }
+  .insights-finding-body { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+  .insights-metrics { padding: 18px 22px; border-bottom: 1px solid var(--divider); }
+  .insights-metrics-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+  .insights-metrics-label span { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--gray-300); display: inline-flex; align-items: center; justify-content: center; font-size: 9px; color: var(--gray-400); }
+  .insights-metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .insights-metric { border: 1px solid var(--divider); border-radius: 8px; padding: 12px 14px; }
+  .insights-metric-label { font-size: 11px; color: var(--text-secondary); margin-bottom: 6px; }
+  .insights-metric-value { font-size: 20px; font-weight: 700; color: var(--black); letter-spacing: -0.02em; }
+  .insights-metric-value.small { font-size: 16px; }
+  .insights-returns { padding: 18px 22px; }
+  .insights-returns-label { font-size: 13px; font-weight: 600; color: var(--black); margin-bottom: 12px; }
+  .insights-return-item { border: 1px solid var(--divider); border-radius: 8px; padding: 14px 16px; margin-bottom: 8px; }
+  .insights-return-item:last-child { margin-bottom: 0; }
+  .insights-return-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .insights-return-order { font-size: 13px; font-weight: 600; color: var(--black); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  .insights-return-tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .insights-return-tag.exchange { color: #2563EB; background: rgba(37,99,235,0.08); }
+  .insights-return-tag.refund { color: var(--text-secondary); background: var(--gray-100); }
+  .insights-return-meta { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+  .insights-return-reason-label { font-size: 11px; font-weight: 600; color: var(--text-secondary); margin-bottom: 3px; }
+  .insights-return-reason-text { font-size: 13px; color: var(--text-primary); line-height: 1.5; }
+
+  .ml-explanation { display: flex; flex-direction: column; gap: 24px; }
+  .ml-explain-card { background: var(--white); border: 1px solid var(--divider); border-radius: 10px; padding: 28px; border-left: 3px solid var(--orange); }
+  .ml-explain-label { font-size: 10px; font-weight: 700; color: var(--orange); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+  .ml-explain-title { font-family: 'Instrument Serif', serif; font-size: 18px; color: var(--text-primary); margin-bottom: 10px; line-height: 1.3; }
+  .ml-explain-body { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+  .ml-loop-steps { display: flex; flex-direction: column; gap: 0; margin-top: 4px; }
+  .ml-loop-step { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--divider); }
+  .ml-loop-step:last-child { border-bottom: none; padding-bottom: 0; }
+  .ml-loop-step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--gray-100); border: 1px solid var(--divider); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: var(--text-secondary); flex-shrink: 0; margin-top: 1px; }
+  .ml-loop-step-text { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+  .ml-loop-step-text strong { color: var(--text-primary); font-weight: 600; }
+
+  /* ─── CTA ─── */
+  #cta { background: var(--black); text-align: center; padding: 120px 48px; }
+  .cta-inner { max-width: 680px; margin: 0 auto; }
+  .cta-title { font-family: 'Instrument Serif', serif; font-size: clamp(36px,5vw,56px); color: var(--white); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 20px; }
+  .cta-title em { font-style: italic; color: rgba(255,255,255,0.35); }
+  .cta-body { font-size: 16px; color: rgba(255,255,255,0.45); line-height: 1.65; margin-bottom: 48px; }
+  .cta-checklist { list-style: none; display: flex; flex-direction: column; gap: 12px; text-align: left; max-width: 420px; margin: 0 auto 48px; }
+  .cta-check-item { display: flex; gap: 14px; align-items: flex-start; }
+  .cta-check-icon { width: 18px; height: 18px; border-radius: 50%; background: rgba(255,68,5,0.15); border: 1px solid rgba(255,68,5,0.3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .cta-check-icon svg { width: 9px; height: 9px; }
+  .cta-check-text { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+  .cta-btn { display: inline-block; margin-top: 8px; padding: 16px 48px; background: var(--orange); color: var(--white); font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; border-radius: 4px; transition: opacity 0.2s; }
+  .cta-btn:hover { opacity: 0.88; }
+
+  /* ─── FOOTER ─── */
+  footer { background: #080808; padding: 32px 48px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer-brand { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.3); letter-spacing: 0.04em; }
+  .footer-note { font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 0.04em; }
+
+  /* ─── REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .scroll-cue-line { animation: none; } }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; } .nav-links { display: none; }
+    section { padding: 80px 24px; } .hero { padding: 80px 24px 48px; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    .agents-flow, .optimize-intro, .timeline-track, .timeline-header, .insights-layout { grid-template-columns: 1fr; }
+    .agent-card.agent-2 { border-left: 1px solid rgba(255,255,255,0.06); border-top: none; }
+    .inputs-grid { grid-template-columns: 1fr; }
+    .insights-metrics-grid { grid-template-columns: repeat(2,1fr); }
+  }
+  @media (max-width: 600px) {
+    .insights-metrics-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="white" stroke-width="1.5"/><path d="M5.5 8.5L7.5 10.5L10.5 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <span class="nav-brand">Redo</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#optimize">Training</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#ml-loop">Insights &amp; Learning</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><div class="hero-dot"></div><span class="hero-eyebrow-text">AI Exchange Agent</span></div>
+    <h1 class="hero-headline">Here's what to<br>expect <em>— and how<br>to get the most</em><br>out of it.</h1>
+    <p class="hero-sub">The AI Exchange Agent is powerful out of the box. But like any intelligent system, it gets dramatically better when you train it. This guide walks you through the full process.</p>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-number"><span>1–2</span> months</div>
+        <div class="hero-stat-label">to full optimization</div>
+      </div>
+      <div>
+        <div class="hero-stat-number"><span>2</span> agents</div>
+        <div class="hero-stat-label">working in sequence</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="scroll-cue-text">Scroll</span><div class="scroll-cue-line"></div></div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="section-inner">
+    <div class="section-label reveal"><div class="section-label-line"></div><span class="section-label-text">Under the Hood</span></div>
+    <h2 class="section-title reveal reveal-delay-1">Two agents.<br><em>One intelligent recommendation.</em></h2>
+    <p class="section-body reveal reveal-delay-2" style="color:rgba(255,255,255,0.5); margin-bottom:0;">Every return passes through two agents in sequence. The first tries to resolve it with a simple, direct answer. If it can't, the second takes over with a far richer set of signals.</p>
+
+    <div class="agents-flow">
+      <div class="agent-card reveal reveal-delay-1">
+        <div class="agent-number">01</div>
+        <div class="agent-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 3V9M9 9L6 12M9 9L12 12" stroke="rgba(255,255,255,0.5)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6" cy="14" r="1.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/>
+            <circle cx="12" cy="14" r="1.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="agent-name">Agent One</div>
+        <div class="agent-title">Variant Exchange</div>
+        <div class="agent-desc">Makes exactly one decision: does the shopper's return reason directly map to an available size or color variant of the same product? If yes, it recommends that variant. If no, it passes immediately to the Cross-Product Agent.</div>
+        <div class="decision-tree">
+          <div class="dt-row">
+            <div class="dt-box input">Return reason</div>
+            <div class="dt-arrow">+</div>
+            <div class="dt-box input">Available variants</div>
+          </div>
+          <div class="dt-row" style="justify-content:center;padding:4px 0;"><div class="dt-arrow" style="font-size:14px;">↓</div></div>
+          <div class="dt-row"><div class="dt-box decision">Exact size or color match?</div></div>
+          <div class="dt-row" style="margin-top:8px;gap:16px;">
+            <div style="display:flex;flex-direction:column;gap:4px;align-items:center;">
+              <span class="dt-label yes">YES</span>
+              <div class="dt-box yes">Recommend variant</div>
+            </div>
+            <div style="width:1px;background:rgba(255,255,255,0.1);align-self:stretch;margin:4px;"></div>
+            <div style="display:flex;flex-direction:column;gap:4px;align-items:center;">
+              <span class="dt-label no">NO</span>
+              <div class="dt-box pass">→ Cross-Product Agent</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-card agent-2 reveal reveal-delay-2">
+        <div class="agent-number">02</div>
+        <div class="agent-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <circle cx="9" cy="9" r="3" stroke="rgba(255,255,255,0.5)" stroke-width="1.2"/>
+            <path d="M9 2V4M9 14V16M2 9H4M14 9H16M4.22 4.22L5.64 5.64M12.36 12.36L13.78 13.78M13.78 4.22L12.36 5.64M5.64 12.36L4.22 13.78" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="agent-name">Agent Two</div>
+        <div class="agent-title">Cross-Product Agent</div>
+        <div class="agent-desc">Activated when Agent 1 finds no direct variant match. Considers a wide range of signals about the shopper, the catalog, and patterns from other customers to find the best possible exchange recommendation from anywhere in the catalog.</div>
+
+        <div class="signal-section-label">Shopper Signals</div>
+        <div class="signal-grid">
+          <div class="signal-chip"><div class="signal-chip-dot"></div>Purchase history</div>
+          <div class="signal-chip"><div class="signal-chip-dot"></div>Browsing behavior</div>
+          <div class="signal-chip"><div class="signal-chip-dot"></div>Cart &amp; wishlist history</div>
+          <div class="signal-chip"><div class="signal-chip-dot"></div>Cross-product interactions</div>
+        </div>
+
+        <div class="signal-section-label">Catalog &amp; Social Signals</div>
+        <div class="signal-grid">
+          <div class="signal-chip"><div class="signal-chip-dot"></div>Complementary products</div>
+          <div class="signal-chip"><div class="signal-chip-dot"></div>Popular exchanges from similar returns</div>
+          <div class="signal-chip"><div class="signal-chip-dot"></div>Product descriptions</div>
+        </div>
+
+        <div class="signal-section-label">Merchant Input</div>
+        <div class="signal-grid">
+          <div class="signal-chip highlight"><div class="signal-chip-dot"></div>Merchant guidance</div>
+        </div>
+
+        <div class="guidance-note">
+          <strong>Merchant guidance is weighted most heavily</strong> — especially early on. It's the primary signal you directly control, and the most impactful thing to invest in before the ML model has accumulated significant data.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPTIMIZE -->
+<section id="optimize">
+  <div class="section-inner">
+    <div class="section-label reveal"><div class="section-label-line"></div><span class="section-label-text">Optimization</span></div>
+    <div class="optimize-intro">
+      <div>
+        <h2 class="section-title reveal reveal-delay-1">How to train your<br><em>cross-product agent.</em></h2>
+      </div>
+      <div>
+        <p class="section-body reveal reveal-delay-2" style="margin-top:8px;">The Variant Agent runs automatically. The Cross-Product Agent is where your input shapes outcomes. Here's the four-step process to get it performing at its best.</p>
+      </div>
+    </div>
+
+    <div class="optimize-steps">
+      <div class="optimize-step active reveal">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <div class="step-title">Build out your product knowledge</div>
+          <div class="step-body">The Cross-Product Agent uses your product content as a core signal. The richer it is, the better the agent can reason about fit, feel, and compatibility — especially for shoppers it hasn't seen before. Don't leave this thin.</div>
+          <div class="inputs-grid">
+            <div class="input-card">
+              <div class="input-icon">📄</div>
+              <div class="input-name">Product Descriptions</div>
+              <div class="input-desc">Fit, feel, materials, use case. Detailed copy helps the agent reason about what a customer should move into.</div>
+            </div>
+            <div class="input-card">
+              <div class="input-icon">🌐</div>
+              <div class="input-name">Website Content</div>
+              <div class="input-desc">The agent indexes your site. Accurate sizing and product specs on PDPs go directly into the agent's context.</div>
+            </div>
+            <div class="input-card">
+              <div class="input-icon">📏</div>
+              <div class="input-name">Size &amp; Fit Guides</div>
+              <div class="input-desc">Uploaded size charts give the agent concrete data to reason about size-related returns beyond a simple variant swap.</div>
+            </div>
+            <div class="input-card">
+              <div class="input-icon">📁</div>
+              <div class="input-name">Buying Guides &amp; FAQs</div>
+              <div class="input-desc">Any content that helps a customer choose the right item — the agent uses it to surface better recommendations.</div>
+            </div>
+          </div>
+          <div class="step-tag">Foundation</div>
+        </div>
+      </div>
+
+      <div class="optimize-step reveal reveal-delay-1">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <div class="step-title">Start with your highest returned products</div>
+          <div class="step-body">Don't try to train every product at once. Start with your 3–5 highest-return SKUs. These are where your merchant guidance will have the most volume impact — and where the agent's recommendations matter most. Depth over breadth in Month 1. A well-trained agent on your top returners outperforms shallow coverage across your whole catalog.</div>
+          <div class="step-tag">Start Here</div>
+        </div>
+      </div>
+
+      <div class="optimize-step reveal reveal-delay-2">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <div class="step-title">Run tests with your Onboarding Specialist</div>
+          <div class="step-body">Once your knowledge base and initial guidance are loaded, your Redo Onboarding Specialist runs test scenarios through the Cross-Product Agent — reviewing what it recommends for various return reasons across your top products. They'll identify where guidance is missing, miscalibrated, or where a signal is being over- or under-weighted.</div>
+          <div class="step-body" style="margin-top: 12px;">From there, your Onboarding Specialist goes into the backend and makes direct adjustments — updating guidance content, tuning the weights of what the agent prioritizes, and dialing in the configuration for your specific catalog. Think of it as expert calibration before the agent goes live at scale.</div>
+          <div class="step-tag">Calibration</div>
+        </div>
+      </div>
+
+      <div class="optimize-step reveal reveal-delay-3">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <div class="step-title">Watch the magic happen</div>
+          <div class="step-body">Once the agent is calibrated and live, brands start seeing exchange rates climb. The Cross-Product Agent doesn't just sit static — it actively learns from every return that flows through the system. Over the first 1–2 months, it accumulates real exchange outcomes, return reason patterns, and customer acceptance signals.</div>
+          <div class="step-body" style="margin-top: 12px;">As that data compounds, the agent shifts from relying primarily on merchant guidance to increasingly learned intelligence — surfacing recommendations that reflect what actually works for your catalog and your customers. The result: an agent that keeps getting sharper without additional manual effort.</div>
+          <div class="step-tag">The Payoff</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-inner">
+    <div class="timeline-header">
+      <div>
+        <div class="section-label reveal"><div class="section-label-line"></div><span class="section-label-text">The Journey</span></div>
+        <h2 class="section-title reveal reveal-delay-1">What to expect<br><em>month by month.</em></h2>
+      </div>
+      <div class="reveal reveal-delay-2" style="padding-top:8px;">
+        <p class="section-body">The first recommendations won't be perfect — every brand experiences this. That gap between expectation and reality closes fast. Here's the arc.</p>
+      </div>
+    </div>
+    <div class="timeline-track reveal reveal-delay-2">
+      <div class="timeline-month month-1">
+        <div class="timeline-month-label">Month One</div>
+        <div class="timeline-month-title">Foundation &amp; First Signal</div>
+        <ul class="timeline-items">
+          <li class="timeline-item"><div class="timeline-item-dot"></div><div class="timeline-item-text">Product knowledge base built — descriptions, size guides, uploaded files</div></li>
+          <li class="timeline-item"><div class="timeline-item-dot"></div><div class="timeline-item-text">Merchant guidance loaded for top 3–5 returned products</div></li>
+          <li class="timeline-item"><div class="timeline-item-dot"></div><div class="timeline-item-text">Onboarding Specialist runs tests and calibrates backend weights</div></li>
+          <li class="timeline-item"><div class="timeline-item-dot"></div><div class="timeline-item-text">First live recommendations deployed — early outcomes captured</div></li>
+          <li class="timeline-item"><div class="timeline-item-dot"></div><div class="timeline-item-text">Return reasons and exchange decisions begin feeding the ML model</div></li>
+        </ul>
+        <div class="timeline-bg-num">1</div>
+      </div>
+      <div class="timeline-month month-2">
+        <div class="timeline-month-label">Month Two</div>
+        <div class="timeline-month-title">Optimization &amp; Scale</div>
+        <ul class="timeline-items">
+          <li class="timeline-item"><div class="timeline-item-dot"></div><div class="timeline-item-text">ML model has processed real exchange data — recommendations sharpen significantly</div></li>
+          <li class="timeline-item"><div class="timeline-item-dot"></div><div class="timeline-item-text">Expand guidance training beyond top-5 to broader catalog</div></li>
+          <li class="timeline-item"><div class="timeline-item-dot"></div><div class="timeline-item-text">Behavioral and social signals accumulate — less reliance on manual guidance</div></li>
+          <li class="timeline-item"><div class="timeline-item-dot"></div><div class="timeline-item-text">Exchange rate measurably improving vs. pre-agent baseline</div></li>
+          <li class="timeline-item"><div class="timeline-item-dot"></div><div class="timeline-item-text">System performing consistently above any previous exchange solution</div></li>
+        </ul>
+        <div class="timeline-bg-num">2</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI INSIGHTS + ML LOOP -->
+<section id="ml-loop">
+  <div class="section-inner">
+    <div class="section-label reveal"><div class="section-label-line"></div><span class="section-label-text">Continuous Learning</span></div>
+    <h2 class="section-title reveal reveal-delay-1">The agent learns from<br><em>every return.</em></h2>
+    <p class="section-body reveal reveal-delay-2">As exchange outcomes accumulate, Redo surfaces AI-driven insights about your products — pinpointing exactly why customers return and what's driving your numbers. Those same insights feed directly back into the Cross-Product Agent.</p>
+
+    <div class="insights-layout">
+      <div class="insights-card reveal reveal-delay-1">
+        <div class="insights-header">
+          <span class="insights-header-title">Insight details</span>
+          <div class="insights-close">✕</div>
+        </div>
+        <div class="insights-product-row">
+          <div class="insights-product-info">
+            <div class="insights-product-thumb">👖</div>
+            <div>
+              <div class="insights-product-name">Wide Leg Trouser - Bone White</div>
+              <div class="insights-product-price">US$72.00</div>
+            </div>
+          </div>
+          <div class="insights-date-range">Apr 1 – 30</div>
+        </div>
+        <div class="insights-body">
+          <div class="insights-confidence">
+            <div class="insights-confidence-dot"></div>
+            <span class="insights-confidence-text">87% confidence</span>
+          </div>
+          <div class="insights-finding-title">Waist-to-hip ratio runs narrow / customers sizing up experience excess rise and waist fabric</div>
+          <div class="insights-finding-body">Across sizes 2–16, customers with fuller hips consistently report that sizing up to fit the hips results in excess rise and loose waist fabric. The straight, wide-leg cut offers limited hip and thigh room relative to the waist opening. Consider adding explicit hip measurement guidance to the size chart, and a fit note for customers with a larger hip-to-waist differential. An interior waist tie or adjustable waistband could also reduce return volume meaningfully.</div>
+        </div>
+        <div class="insights-metrics">
+          <div class="insights-metrics-label">Metrics <span>?</span></div>
+          <div class="insights-metrics-grid">
+            <div class="insights-metric">
+              <div class="insights-metric-label">Exchange rate</div>
+              <div class="insights-metric-value">41%</div>
+            </div>
+            <div class="insights-metric">
+              <div class="insights-metric-label">Refund rate</div>
+              <div class="insights-metric-value">49%</div>
+            </div>
+            <div class="insights-metric">
+              <div class="insights-metric-label">Store credit rate</div>
+              <div class="insights-metric-value">10%</div>
+            </div>
+            <div class="insights-metric">
+              <div class="insights-metric-label">Exchange value</div>
+              <div class="insights-metric-value small">US$1,524.80</div>
+            </div>
+            <div class="insights-metric">
+              <div class="insights-metric-label">Refund value</div>
+              <div class="insights-metric-value small">US$1,821.36</div>
+            </div>
+            <div class="insights-metric">
+              <div class="insights-metric-label">Store credit value</div>
+              <div class="insights-metric-value small">US$372.96</div>
+            </div>
+          </div>
+        </div>
+        <div class="insights-returns">
+          <div class="insights-returns-label">Returns (33)</div>
+          <div class="insights-return-item">
+            <div class="insights-return-header">
+              <span class="insights-return-order">Order TX-3847291</span>
+              <span class="insights-return-tag exchange">Exchange</span>
+            </div>
+            <div class="insights-return-meta">Casey Wren &bull; Apr 2, 2026 &bull; 1 item</div>
+            <div class="insights-return-reason-label">Return reason</div>
+            <div class="insights-return-reason-text">"Love the look but the waist gapes when I size up for my hips. There's too much extra fabric at the waist."</div>
+          </div>
+          <div class="insights-return-item">
+            <div class="insights-return-header">
+              <span class="insights-return-order">Order TX-3849104</span>
+              <span class="insights-return-tag refund">Refund</span>
+              <span class="insights-return-tag exchange">Exchange</span>
+            </div>
+            <div class="insights-return-meta">Morgan Ellis &bull; Apr 4, 2026 &bull; 2 items</div>
+            <div class="insights-return-reason-label">Return reason</div>
+            <div class="insights-return-reason-text">"Went up a size to fit my hips but there's so much excess fabric everywhere else. Couldn't make it work."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ml-explanation reveal reveal-delay-2">
+        <div class="ml-explain-card">
+          <div class="ml-explain-label">How insights feed the agent</div>
+          <div class="ml-explain-title">Pattern recognition becomes smarter recommendations</div>
+          <div class="ml-explain-body">When the system detects a consistent return pattern — like a waist-to-hip fit issue on a specific product — that insight flows directly into the Cross-Product Agent. It informs what the agent recommends to the next shopper returning that item, and flags gaps in your merchant guidance that your Onboarding Specialist can address on the backend.</div>
+        </div>
+
+        <div class="ml-explain-card" style="border-left-color: var(--gray-300);">
+          <div class="ml-explain-label" style="color: var(--text-secondary);">How the ML model works</div>
+          <div class="ml-explain-title">Every exchange teaches the agent</div>
+          <div class="ml-explain-body" style="margin-bottom: 16px;">The model learns from outcomes — not just return reasons. It tracks what shoppers were recommended, whether they accepted, and what they ultimately chose. Over time, this builds a brand-specific picture of what works.</div>
+          <div class="ml-loop-steps">
+            <div class="ml-loop-step">
+              <div class="ml-loop-step-num">1</div>
+              <div class="ml-loop-step-text"><strong>Shopper returns an item</strong> — return reason and recommendation shown are captured.</div>
+            </div>
+            <div class="ml-loop-step">
+              <div class="ml-loop-step-num">2</div>
+              <div class="ml-loop-step-text"><strong>Outcome is recorded</strong> — did they accept the recommendation, choose something else, or refund?</div>
+            </div>
+            <div class="ml-loop-step">
+              <div class="ml-loop-step-num">3</div>
+              <div class="ml-loop-step-text"><strong>Signal feeds the model</strong> — acceptance patterns across thousands of returns train the agent on what actually converts.</div>
+            </div>
+            <div class="ml-loop-step">
+              <div class="ml-loop-step-num">4</div>
+              <div class="ml-loop-step-text"><strong>Recommendations sharpen</strong> — the next similar return gets a better suggestion. The improvement compounds continuously.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner">
+    <div class="section-label reveal" style="justify-content:center;"><div class="section-label-line"></div><span class="section-label-text">Ready to Start</span><div class="section-label-line"></div></div>
+    <h2 class="cta-title reveal reveal-delay-1">Get started<br><em>today.</em></h2>
+    <p class="cta-body reveal reveal-delay-2">The sooner your Cross-Product Agent starts learning, the faster your exchange rates climb. Here's what to pull together first.</p>
+    <ul class="cta-checklist reveal reveal-delay-2">
+      <li class="cta-check-item">
+        <div class="cta-check-icon"><svg viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5L3.5 6.5L7.5 2.5" stroke="#FF4405" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="cta-check-text">Pull your top 3–5 highest-return products</span>
+      </li>
+      <li class="cta-check-item">
+        <div class="cta-check-icon"><svg viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5L3.5 6.5L7.5 2.5" stroke="#FF4405" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="cta-check-text">Gather size guides, fit charts, and detailed product descriptions</span>
+      </li>
+      <li class="cta-check-item">
+        <div class="cta-check-icon"><svg viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5L3.5 6.5L7.5 2.5" stroke="#FF4405" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="cta-check-text">Identify 2–3 product SMEs who know your catalog deeply</span>
+      </li>
+      <li class="cta-check-item">
+        <div class="cta-check-icon"><svg viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5L3.5 6.5L7.5 2.5" stroke="#FF4405" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="cta-check-text">Connect with your Redo Onboarding Specialist to kick off calibration</span>
+      </li>
+    </ul>
+    <a href="https://www.redo.com" target="_blank" rel="noopener" class="cta-btn reveal reveal-delay-3">Visit redo.com</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">Redo — AI Exchange Agent</span>
+  <span class="footer-note">Optimization Guide · 2026</span>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => { if (el.isIntersecting) { el.target.classList.add('visible'); observer.unobserve(el.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  const steps = document.querySelectorAll('.optimize-step');
+  steps.forEach(step => {
+    step.addEventListener('mouseenter', () => { steps.forEach(s => s.classList.remove('active')); step.classList.add('active'); });
+  });
+</script>
+</body>
+</html>
